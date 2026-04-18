@@ -1,0 +1,119 @@
+<h1 class="text-2xl font-bold mb-4">Dashboard</h1>
+
+<!-- TASK 2: Filter Chips -->
+<div class="flex gap-2 mb-4">
+  <button class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm">
+    New
+  </button>
+  <button class="border px-3 py-1 rounded-full text-sm">
+    Expiring
+  </button>
+  <button class="border px-3 py-1 rounded-full text-sm">
+    Renewal
+  </button>
+</div>
+
+<!-- Cards -->
+<div class="grid grid-cols-3 gap-4">
+  <div class="bg-white p-4 rounded shadow">Sales</div>
+  <div class="bg-white p-4 rounded shadow">Revenue</div>
+  <div class="bg-white p-4 rounded shadow">Orders</div>
+</div>
+
+<!-- TASK 5: Search Filter -->
+<input 
+  (keyup)="applyFilter($event)"
+  placeholder="Search..."
+  class="border px-3 py-2 mt-6 mb-3 rounded w-full"
+/>
+
+<!-- TASK 3 & 4: TABLE UI (Material) -->
+<div class="bg-white rounded shadow p-4 mt-2">
+  <h3 class="font-semibold mb-3">Most Recent Opportunities</h3>
+
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z2 w-full">
+
+    <ng-container matColumnDef="company">
+      <th mat-header-cell *matHeaderCellDef> Company </th>
+      <td mat-cell *matCellDef="let element"> {{element.company}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="offer">
+      <th mat-header-cell *matHeaderCellDef> Offer </th>
+      <td mat-cell *matCellDef="let element"> {{element.offer}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="deadline">
+      <th mat-header-cell *matHeaderCellDef> Deadline </th>
+      <td mat-cell *matCellDef="let element"> {{element.deadline}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="budget">
+      <th mat-header-cell *matHeaderCellDef> Budget </th>
+      <td mat-cell *matCellDef="let element"> {{element.budget}} </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+  </table>
+</div>
+
+<!-- TASK 3, 4, 5: Create Opportunity Form -->
+<form [formGroup]="form" (ngSubmit)="submit()" class="bg-white p-4 rounded shadow mt-6 mb-6">
+  <h3 class="font-semibold mb-4">Create Opportunity</h3>
+  <div class="grid grid-cols-2 gap-4">
+    
+    <div>
+      <input formControlName="company" placeholder="Company" class="border p-2 rounded w-full" />
+      <div *ngIf="form.controls['company'].invalid && form.controls['company'].touched" class="text-red-500 text-sm mt-1">
+        Company is required
+      </div>
+    </div>
+
+    <div>
+      <input formControlName="offer" placeholder="Offer" class="border p-2 rounded w-full" />
+      <div *ngIf="form.controls['offer'].invalid && form.controls['offer'].touched" class="text-red-500 text-sm mt-1">
+        Offer is required
+      </div>
+    </div>
+
+    <div>
+      <input formControlName="budget" placeholder="Budget" class="border p-2 rounded w-full" />
+      <div *ngIf="form.controls['budget'].invalid && form.controls['budget'].touched" class="text-red-500 text-sm mt-1">
+        Budget is required
+      </div>
+    </div>
+
+    <div>
+      <input type="date" formControlName="deadline" class="border p-2 rounded w-full" />
+      <div *ngIf="form.controls['deadline'].invalid && form.controls['deadline'].touched" class="text-red-500 text-sm mt-1">
+        Deadline is required
+      </div>
+    </div>
+
+  </div>
+
+  <button 
+    [disabled]="form.invalid"
+    class="bg-blue-600 text-white px-4 py-2 rounded mt-4 disabled:bg-gray-400">
+    Save
+  </button>
+</form>
+
+<!-- TASK 4: Proposal Cards (Bottom Section) -->
+<div class="mt-6">
+  <h3 class="font-semibold mb-3">Proposal Board</h3>
+  <div class="grid grid-cols-3 gap-4">
+    <div class="bg-white p-4 rounded shadow border-l-4 border-blue-500">
+      <h4 class="font-semibold">Telentis Inc.</h4>
+      <p class="text-gray-500 text-sm">Compute Offer</p>
+      <p class="mt-2 font-bold">$20k - $30k</p>
+    </div>
+    <div class="bg-white p-4 rounded shadow border-l-4 border-green-500">
+      <h4 class="font-semibold">Baseline Intl.</h4>
+      <p class="text-gray-500 text-sm">Hybrid Work</p>
+      <p class="mt-2 font-bold">$10k - $20k</p>
+    </div>
+  </div>
+</div>
